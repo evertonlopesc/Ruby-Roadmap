@@ -1,291 +1,323 @@
-![Ruby](https://www.loginworks.com/wp-content/uploads/2018/02/ruby-programming-language-a-guide-2.jpg)
+# Roadmap Ruby e Ruby on Rails
 
-# Ruby - Roadmap
-Evolution of a ruby ​​web developer
+Uma trilha prática, em português, para aprender Ruby e construir aplicações web com Rails — dos primeiros programas à publicação de um projeto com testes.
 
-Referência: [Roadmap.sh](https://roadmap.sh/)
+Este guia é voltado a quem está começando em programação e a quem já desenvolve em outra linguagem. Não há prazo obrigatório: avance conforme conseguir aplicar e explicar o que aprendeu.
 
-## Esses são o passo-à-passo que considero para aprender a desenvolver com Ruby (e para outras linguagens).
-Recomendo que você não precisa seguir a risca essa ordem de estudos, mas procure aprender sobre. Caso você já saiba sobre algum assunto abaixo, então pode pular! (Procure aprender Inglês ao longo dos estudos)
+## Como usar este roadmap
+
+- **Comece pelo seu nível.** Se já domina uma etapa, faça a entrega proposta e siga adiante.
+- **Escolha um recurso principal por etapa.** Use os demais para consultar dúvidas; não é necessário terminar todos os cursos.
+- **Pratique desde o início.** Digite, modifique, investigue erros e construa algo além do exemplo do tutorial.
+- **Versione seus projetos.** Registre pequenas mudanças com mensagens de commit claras.
+- **Estude inglês em paralelo.** Comece lendo mensagens de erro e trechos de documentação; fluência não é pré-requisito para iniciar.
+- **Use IA com senso crítico.** Peça explicações, revise o código e confirme o comportamento com documentação e testes. Consiga explicar o que entrou no projeto.
+
+Os critérios de cada etapa são pontos de verificação, não provas de memorização. Consultar documentação faz parte do trabalho.
+
+## Visão geral
+
+| Etapa | Foco | Entrega prática |
+| --- | --- | --- |
+| 1 | Ambiente, terminal e Git | Primeiro programa versionado |
+| 2 | Fundamentos de Ruby | Aplicação de terminal |
+| 3 | Organização de código e testes | Aplicação Ruby testada |
+| 4 | Fundamentos da web | Página acessível e exploração de HTTP |
+| 5 | SQL e modelagem de dados | Banco relacional com consultas |
+| 6 | Rails e MVC | Aplicação web com regras de negócio |
+| 7 | Autenticação e segurança | Acesso protegido por usuário |
+| 8 | Testes web e integração contínua | Fluxos principais verificados automaticamente |
+| 9 | Publicação e operação | Aplicação publicada e documentada |
+| 10 | Evolução | Uma melhoria guiada por uma necessidade real |
+
+**Caminho sugerido:** ambiente → Ruby → testes → web e SQL → Rails → segurança → publicação. Testes, Git e documentação acompanham todo o percurso.
+
+## 1. Prepare o ambiente e aprenda Git
+
+### Aprenda
+
+- Navegar no terminal, criar e mover arquivos, executar programas e usar variáveis de ambiente.
+- Instalar Ruby e conferir a versão com `ruby -v`.
+- Usar `irb` para experimentar a linguagem e executar arquivos com `ruby arquivo.rb`.
+- Entender o papel de RubyGems, Bundler, `Gemfile` e `Gemfile.lock`.
+- Usar `git init`, `status`, `diff`, `add`, `commit`, `log`, branches e repositórios remotos.
+- Criar um `.gitignore` e manter senhas e credenciais fora do repositório.
+
+Escolha **um** gerenciador de versões adequado ao seu sistema, como rbenv, mise ou asdf. No Windows, consulte também RubyInstaller e WSL. Não é necessário trocar de sistema operacional para começar.
+
+Use versões estáveis e mantidas de Ruby e Rails, verificando a compatibilidade na documentação. Em um projeto existente, siga as versões definidas pelo projeto. Consulte a documentação correspondente à versão instalada; tutoriais antigos podem usar comandos e ferramentas diferentes.
+
+### Recursos
+
+- [Instalação de Ruby — documentação oficial](https://www.ruby-lang.org/en/documentation/installation/)
+- [Bundler — documentação oficial](https://bundler.io/)
+- [Pro Git — livro gratuito em português](https://git-scm.com/book/pt-br/v2)
+
+**Entrega:** publique um repositório com um programa Ruby simples e um README explicando como executá-lo.
+
+**Pode avançar quando:** conseguir executar o programa, inspecionar uma alteração com `git diff` e registrar um commit sem enviar segredos ao repositório.
+
+## 2. Aprenda os fundamentos de Ruby
+
+### Aprenda
+
+- Valores, variáveis, strings, símbolos, números, booleanos e `nil`.
+- Condicionais, repetição, métodos, argumentos e valores de retorno.
+- Arrays, hashes e operações com coleções.
+- Blocos e métodos de `Enumerable`, como `each`, `map`, `select` e `reduce`.
+- Entrada e saída, leitura de arquivos e serialização em JSON.
+- Tratamento de exceções e interpretação de mensagens de erro.
+- Decomposição de problemas em passos menores, algoritmos e estruturas de dados básicas.
+
+### Recursos
+
+- [Ruby em vinte minutos — tutorial oficial em português](https://www.ruby-lang.org/pt/documentation/quickstart/)
+- [Documentação de Ruby por versão](https://docs.ruby-lang.org/en/)
+- [Exercism — trilha de Ruby](https://exercism.org/tracks/ruby)
+- [Curso Ruby Puro — OneBitCode, em português](https://www.youtube.com/playlist?list=PLdDT8if5attEOcQGPHLNIfnSFiJHhGDOZ)
+
+**Entrega:** construa um gerenciador de despesas no terminal, com cadastro, listagem, filtro por categoria e totalização. Salve os dados em arquivo para recuperá-los ao abrir o programa novamente.
+
+**Pode avançar quando:** conseguir resolver uma nova funcionalidade usando métodos e coleções, tratar entradas inválidas e explicar o código sem depender do tutorial.
+
+## 3. Organize o código e comece a testar
+
+### Aprenda
+
+- Objetos, classes, estado, encapsulamento e responsabilidades.
+- Módulos, composição e herança: entenda as diferenças antes de escolher uma abordagem.
+- Separar regras de negócio de entrada e saída.
+- Usar dependências com Bundler e organizar arquivos com `require` e `require_relative`.
+- Escrever testes com preparação, execução e verificação do resultado.
+- Cobrir casos comuns, limites e erros; refatorar mantendo o comportamento.
+- Depurar com mensagens de erro, backtraces e o debugger.
+
+Comece com **Minitest ou RSpec**. Aprenda uma ferramenta e escreva testes úteis antes de comparar estilos. TDD é uma prática que você pode experimentar depois de entender o ciclo de testes e refatoração.
+
+### Recursos
+
+- [Minitest](https://github.com/minitest/minitest)
+- [RSpec](https://rspec.info/)
+- [Debugger de Ruby](https://github.com/ruby/debug)
+- [Introdução a testes automatizados com Ruby — Rodrigo Serradura, em português](https://serradura.github.io/pt-BR/blog/introducao-a-testes-automatizados-com-ruby/)
+
+**Entrega:** reorganize o gerenciador de despesas e adicione testes para cálculos, filtros e entradas inválidas.
+
+**Pode avançar quando:** conseguir executar a suíte, observar um teste falhar por uma mudança de comportamento e corrigir a causa. Os testes devem verificar resultados, sem depender desnecessariamente da organização interna do código.
+
+## 4. Entenda os fundamentos da web
+
+### Aprenda
+
+- Relação entre navegador, servidor, DNS e uma URL.
+- HTTP: requisições, respostas, métodos, códigos de status e cabeçalhos.
+- HTTPS, cookies, sessões e diferenças entre autenticação e autorização.
+- HTML semântico, formulários, CSS básico e acessibilidade.
+- JavaScript básico: eventos, DOM e requisições com `fetch`.
+- Ferramentas de desenvolvedor do navegador, especialmente as abas Network e Console.
+
+Você não precisa dominar um framework JavaScript para começar com Rails.
+
+### Recursos
+
+- [MDN — Aprendendo desenvolvimento web](https://developer.mozilla.org/pt-BR/docs/Learn_web_development)
+- [MDN — HTTP](https://developer.mozilla.org/pt-BR/docs/Web/HTTP)
+- [MDN — Acessibilidade](https://developer.mozilla.org/pt-BR/docs/Web/Accessibility)
+
+**Entrega:** crie uma página de despesas com formulário, tabela e estilos básicos. Inspecione uma requisição no navegador e identifique método, status e conteúdo da resposta.
+
+**Pode avançar quando:** conseguir explicar o percurso de um formulário até o servidor e usar a página com teclado, campos rotulados e estrutura de títulos coerente.
+
+## 5. Aprenda SQL e modelagem relacional
+
+### Aprenda
+
+- Tabelas, tipos, chaves primárias e estrangeiras.
+- Relacionamentos um para muitos e muitos para muitos.
+- `SELECT`, `INSERT`, `UPDATE`, `DELETE`, `JOIN`, agregações e agrupamentos.
+- Restrições de integridade, valores nulos, unicidade e transações.
+- Índices, seus custos e noções de análise de consultas.
+
+Escolha um banco para praticar. SQLite permite começar com pouca configuração; PostgreSQL é uma opção para aprofundar conhecimentos. Aprenda SQL também fora do ORM.
+
+### Recursos
+
+- [SQLite — documentação](https://www.sqlite.org/docs.html)
+- [PostgreSQL — tutorial oficial](https://www.postgresql.org/docs/current/tutorial.html)
+
+**Entrega:** modele usuários, despesas e categorias. Escreva consultas para calcular despesas por usuário, categoria e período.
+
+**Pode avançar quando:** conseguir explicar os relacionamentos, usar um `JOIN` e demonstrar como uma restrição no banco impede um dado inválido.
+
+## 6. Construa sua primeira aplicação Rails
+
+### Aprenda
+
+- Convenções do Rails e ciclo de uma requisição no padrão MVC.
+- Rotas REST, controllers, parâmetros, views, layouts e formulários.
+- Active Record: migrations, associações, validações e consultas.
+- Diferença entre validações na aplicação e restrições no banco.
+- Tratamento de erros, mensagens de feedback e paginação de listagens.
+- Turbo e Stimulus para interatividade, conforme a necessidade.
+- Organização de CSS e JavaScript na versão utilizada pelo projeto.
+
+Siga primeiro o tutorial oficial. Ele apresenta ferramentas como Propshaft, import maps e o gerador de autenticação no contexto de uma aplicação. Webpacker pode aparecer em projetos antigos; estude-o quando precisar manter um deles.
+
+### Recursos
+
+- [Getting Started with Rails](https://guides.rubyonrails.org/getting_started.html)
+- [Active Record Basics](https://guides.rubyonrails.org/active_record_basics.html)
+- [Active Record Query Interface](https://guides.rubyonrails.org/active_record_querying.html)
+- [Rails Routing](https://guides.rubyonrails.org/routing.html)
+- [Hotwire — Turbo e Stimulus](https://hotwired.dev/)
+
+**Entrega:** transforme o gerenciador de despesas em uma aplicação web, com categorias, filtros e resumo mensal. Adicione testes das regras de negócio desde essa etapa.
+
+**Pode avançar quando:** conseguir acompanhar uma requisição da rota ao banco e à resposta, implementar uma funcionalidade além do scaffold e tratar formulários inválidos.
+
+## 7. Implemente autenticação, autorização e segurança
+
+### Aprenda
+
+- Login, logout, sessões e armazenamento seguro de senhas.
+- Recuperação de acesso e cuidados com dados pessoais.
+- Autorização por recurso: quem pode visualizar, alterar ou excluir cada registro.
+- CSRF, XSS, SQL injection e uso seguro dos recursos do framework.
+- Filtragem de parâmetros, proteção de credenciais e remoção de dados sensíveis dos logs.
+- Atualizações de dependências e limites para operações que possam sofrer abuso.
+
+Use recursos e bibliotecas mantidos. O gerador de autenticação do Rails pode ser um ponto de partida; as regras de autorização continuam sendo responsabilidade da aplicação.
+
+### Recursos
+
+- [Securing Rails Applications](https://guides.rubyonrails.org/security.html)
+- [OWASP Top 10 — riscos de segurança em aplicações web](https://owasp.org/www-project-top-ten/)
+
+**Entrega:** adicione usuários à aplicação. Cada pessoa deve acessar somente suas próprias despesas, inclusive quando tentar alterar o identificador na URL ou enviar uma requisição diretamente.
+
+**Pode avançar quando:** os testes verificarem acesso permitido e negado, e você conseguir explicar por que esconder um botão na interface não protege uma operação no servidor.
+
+## 8. Teste os fluxos e automatize as verificações
+
+### Aprenda
+
+- Testes de modelos e regras de negócio.
+- Testes de requisições ou integração para rotas, respostas e permissões.
+- Testes de sistema para jornadas importantes no navegador.
+- Dados de teste, isolamento e uso criterioso de mocks.
+- Integração contínua (CI) para executar testes a cada mudança.
+- Análise estática e verificações de segurança com ferramentas como RuboCop, Brakeman e bundler-audit.
+
+Escolha testes pelo risco e pelo comportamento que precisam proteger. Cobertura de código é uma informação auxiliar; um percentual isolado não demonstra a qualidade da suíte.
+
+### Recursos
+
+- [Testing Rails Applications](https://guides.rubyonrails.org/testing.html)
+- [RSpec Rails — alternativa para projetos que usam RSpec](https://github.com/rspec/rspec-rails)
+- [RuboCop](https://docs.rubocop.org/rubocop/)
+- [Brakeman](https://brakemanscanner.org/)
+- [bundler-audit](https://github.com/rubysec/bundler-audit)
+
+**Entrega:** automatize os testes no serviço de CI do repositório. Cubra cadastro de despesa, cálculo do resumo e tentativa de acesso a dados de outro usuário.
+
+**Pode avançar quando:** uma alteração que quebra um fluxo importante for detectada pela CI e você conseguir investigar a falha.
+
+## 9. Publique e aprenda a operar a aplicação
+
+### Aprenda
+
+- Diferenças entre desenvolvimento, teste e produção.
+- Configuração por ambiente, credenciais e processo de build.
+- Servidor de aplicação, como Puma, e papel de um proxy reverso.
+- Banco de produção, migrations, HTTPS e persistência de arquivos.
+- Logs, acompanhamento de erros e verificações de saúde.
+- Backup e restauração de dados; recuperação após uma publicação com problema.
+- Docker: imagem, container, volume e rede, quando fizer parte da implantação escolhida.
+
+Escolha uma forma de publicação compatível com seu orçamento e experiência. Uma plataforma gerenciada ou um servidor com Kamal são caminhos possíveis. Entenda onde ficam os dados e como recuperá-los.
+
+### Recursos
+
+- [Configuring Rails Applications](https://guides.rubyonrails.org/configuring.html)
+- [Puma](https://puma.io/)
+- [Docker — introdução](https://docs.docker.com/get-started/)
+- [Kamal — documentação](https://kamal-deploy.org/)
+
+**Entrega:** publique a aplicação e escreva instruções de instalação, execução dos testes e implantação. Inclua capturas de tela e dados de demonstração sem informações pessoais reais.
+
+**Pode avançar quando:** outra pessoa conseguir executar o projeto pelo README e você conseguir localizar um erro nos logs, realizar um backup e testar a restauração.
+
+## 10. Evolua conforme os problemas aparecerem
+
+Estes assuntos são aprofundamentos. Escolha um problema concreto, meça o comportamento e só então avalie uma ferramenta.
+
+| Necessidade | O que estudar | Referência inicial |
+| --- | --- | --- |
+| Enviar e-mails ou executar trabalho fora da requisição | Active Job, filas, retries e idempotência; Active Mailer | [Active Job](https://guides.rubyonrails.org/active_job_basics.html) e [Action Mailer](https://guides.rubyonrails.org/action_mailer_basics.html) |
+| Reduzir trabalho repetido | Cache, expiração e invalidação | [Caching with Rails](https://guides.rubyonrails.org/caching_with_rails.html) |
+| Investigar lentidão no banco | Consultas N+1, eager loading, índices e planos de execução | [Active Record Query Interface](https://guides.rubyonrails.org/active_record_querying.html) |
+| Integrar outro cliente ou sistema | APIs HTTP, JSON, contratos, autenticação, paginação e tratamento de erros | [Rails API-only Applications](https://guides.rubyonrails.org/api_app.html) |
+| Atualizar a interface em tempo real | Turbo Streams, WebSockets e Action Cable | [Action Cable](https://guides.rubyonrails.org/action_cable_overview.html) |
+| Receber arquivos | Active Storage, limites e permissões de acesso | [Active Storage](https://guides.rubyonrails.org/active_storage_overview.html) |
+| Oferecer outros idiomas | Internacionalização, datas, moedas e fusos horários | [Rails Internationalization](https://guides.rubyonrails.org/i18n.html) |
+| Melhorar busca textual | Recursos do banco; depois, avaliar um mecanismo dedicado | [Busca textual no PostgreSQL](https://www.postgresql.org/docs/current/textsearch.html) |
+| Integrar serviços por mensagens | Entrega, duplicação, ordenação e consumidores; avaliar RabbitMQ ou Kafka | [RabbitMQ](https://www.rabbitmq.com/docs) e [Kafka](https://kafka.apache.org/documentation/) |
+| Atender consultas específicas de clientes | Avaliar contratos REST e GraphQL segundo os requisitos | [GraphQL Ruby](https://graphql-ruby.org/) |
+
+Para jobs, comece entendendo Active Job e o backend usado pelo projeto. Solid Queue é o backend padrão a partir do Rails 8; outras soluções podem ser adequadas a outros contextos.
+
+**Entrega:** escolha uma melhoria e documente o problema, a solução, as alternativas consideradas e como verificou o resultado.
+
+## Projeto de portfólio: gerenciador de despesas
+
+Você pode evoluir o mesmo projeto durante a trilha ou escolher outro domínio, como biblioteca, agenda ou gestão de tarefas. O importante é praticar regras de negócio e decisões próprias.
+
+Checklist de conclusão:
+
+- [ ] Instalação e execução documentadas, com versões e pré-requisitos.
+- [ ] Cadastro, edição, listagem e exclusão com validações e feedback.
+- [ ] Relacionamentos e restrições coerentes no banco.
+- [ ] Autenticação e autorização verificadas por testes.
+- [ ] Filtros e um relatório ou resumo útil.
+- [ ] Interface utilizável com teclado e em telas pequenas.
+- [ ] Testes dos comportamentos importantes executados pela CI.
+- [ ] Aplicação publicada, com logs e procedimento de backup e restauração.
+- [ ] Histórico de commits compreensível e nenhuma credencial versionada.
+- [ ] README com demonstração, decisões técnicas e limitações conhecidas.
+
+## Recursos complementares e comunidade
+
+### Trilhas e prática
+
+- [The Odin Project — Full Stack Ruby on Rails, em inglês](https://www.theodinproject.com/paths/full-stack-ruby-on-rails)
+- [Exercism — exercícios de Ruby](https://exercism.org/tracks/ruby)
+- [roadmap.sh — referência complementar](https://roadmap.sh/)
+
+### Conteúdo em português
+
+- [Fábio Akita — aprender a aprender](https://youtu.be/oUPaJxk6TZ0)
+- [Fábio Akita — história de Ruby on Rails](https://youtu.be/oEorhw5r2Do)
+- [Rodrigo Serradura — artigos sobre Ruby e testes](https://serradura.github.io/pt-BR/)
+- [Eustáquio Rangel — livros](https://eustaquiorangel.com/livros)
+- [Ruby Brasil — comunidade no Telegram](https://t.me/rubybrasil)
+
+Conteúdos antigos podem continuar úteis para fundamentos. Antes de seguir instruções de instalação ou copiar configurações, confira a versão utilizada e compare com a documentação do seu projeto.
+
+Ao pedir ajuda, compartilhe o objetivo, o erro completo, as versões utilizadas e um exemplo mínimo que reproduza o problema. Remova senhas, tokens e dados pessoais.
+
+## Como contribuir
+
+Sugestões de correção, acessibilidade e recursos gratuitos em português são bem-vindas por issue ou pull request.
+
+Ao sugerir um recurso, informe:
+
+- Qual etapa ele ajuda a aprender e por quê.
+- Idioma, pré-requisitos e se há conteúdo pago.
+- Versão de Ruby ou Rails utilizada, quando aplicável.
+- Qual recurso ele complementa ou substitui, evitando listas repetitivas.
+
+Priorize documentação oficial, exemplos reproduzíveis e materiais com objetivos claros. Para relatar um link quebrado, inclua o endereço e, se possível, uma alternativa.
 
 ---
-### Aconselho assistir este vídeo antes de qualquer coisa.
-- [Guia DEFINITIVO de Aprendendo a Aprender](https://youtu.be/oUPaJxk6TZ0)
 
-*Falando em investimento, lembre-se: seu conhecimento é sua responsabilidade! Nenhuma empresa ou instituição tem obrigações com sua atualização profissional. Se você não tiver interesse, ou achar que os outros é que deveriam investir em você, devo dizer que você está redondamente errado. Seu conhecimento, aprendizado e experiência são as únicas coisas que ninguém jamais pode tirar ou roubar de você. Cuide bem deles!* by: Fábio Akita.
-
----
-
-### Essencial - Dicas de como aprender Inglês
-**Vídeo**
-- [Dicas do Fábio Akita](https://www.youtube.com/watch?v=OkboNGQ9LU0)
-
-**Ferramentas**
-- [Aprenda leitura e escrita Duolingo](https://pt.duolingo.com/)
-- [Learn English with EnglishClass101.com](https://youtube.com/playlist?list=PL5bLw9Uguvv3kSpd1tM79vb0DGAG67dab)
-
----
-
-## Internet
-**Leitura**
-- Wikipédia: [História da Internet](https://pt.wikipedia.org/wiki/Hist%C3%B3ria_da_Internet)
-
-**Vídeo**
-- [A história do Front end](https://www.youtube.com/watch?v=VKmPGmFY7H4)
-
-*Lembrando aproveite os links na descrição para entender melhor.*
-
----
-
-## Aprendendo uma Línguagem
-**Curiosidades - Vídeo**
-- Sua Linguagem Não É Especial - [Parte 1](https://youtu.be/p9-WuJbVHHc) | [Parte 2](https://youtu.be/XcTTajFENHI)
-
-**Front End - Conhecimento básico:**
-
-#### Curso
-- [Curso de HTML básico](https://www.youtube.com/watch?v=o5fd5FUk2fk&list=PLx4x_zx8csUgluS7H9gyb9HH7g7F2ZWSQ)
-- [Curso de CSS básico](https://www.youtube.com/watch?v=GPK8A-A156o&list=PLx4x_zx8csUi47Bnugpk78nqJN6rYvEnV)
-- [Curso de Javascript básico](https://www.youtube.com/watch?v=lcKo-ycLDNw&list=PLx4x_zx8csUj3IbPQ4_X5jis_SkCol3eC&index=1)
-
-#### Documentação
-- [Hypertext Transfer Protocol (HTTP)](https://developer.mozilla.org/en-US/docs/Web/HTTP)
-- [HTML: HyperText Markup Language](https://developer.mozilla.org/en-US/docs/Web/HTML)
-- [https://developer.mozilla.org/en-US/docs/Web/CSS](https://developer.mozilla.org/en-US/docs/Web/CSS)
-- [JavaScript (JS)](https://developer.mozilla.org/en-US/docs/Web/JavaScript)
-
-*Divirtam-se e aprenda o básico de início e caso ache algum curso melhor, faça!*
-
-**Principais conceitos da programação - Pratique!**
-- *Lógica de programação* - é um paradigma de programação que faz uso da lógica matemática.
-- Algoritmos - é uma sequência finita de ações executáveis que visam obter uma solução para um determinado tipo de problema.
-- Estrutura de Dados - é uma coleção tanto de valores (e seus relacionamentos) quanto de opera
-- [Qual a REAL diferença entre Arquivos Binário e Texto??](https://youtu.be/oSCVb4Ts-G4)
-- [O que vem DEPOIS do Hello World](https://youtu.be/YyWMN_0g3BQ)
-- [Hello World Como Você Nunca Viu!](https://youtu.be/Gp2m8ZuXoPg)
-- [Árvores: O Começo de TUDO | Estruturas de Dados e Algoritmos](https://youtu.be/9GdesxWtOgs)
-- [Programação multiparadigma | Rodrigo Serradura](https://serradura.github.io/pt-BR/blog/as-diferentes-formas-de-declarar-comportamento-em-ruby/)
-
-**Vídeo**
-- [Lógica de programação](https://youtube.com/playlist?list=PLHz_AreHm4dmSj0MHol_aoNYCSGFqvfXV)
-
-**Exercícios**
-- [Exercícios com URI Online Judge](https://www.urionlinejudge.com.br) __(gosto desse site, pois quebra a cabeça por besteira :-) )__
-- [Exercícios com Hacker Rank](https://www.hackerrank.com/)
-- [Exercícios com Exercism.io](https://exercism.io/) __(esse tem ajuda com especialistas)__
-
-## Ruby - Linguagem (Divirtam-se!)
-**Recomendo:**
-- [A História de Ruby on Rails | visão de Fábio Akita](https://youtu.be/oEorhw5r2Do)
-- [Aprendendo Ruby e Rails, Livros e Guias](https://www.akitaonrails.com/2014/07/13/aprendendo-ruby-e-rails-livros-e-guias)
-- [The Odin Project](https://www.theodinproject.com/)
-
-**Leitura**
-- Wikipédia: [História Ruby language](https://pt.wikipedia.org/wiki/Ruby_(linguagem_de_programa%C3%A7%C3%A3o))
-
-Documentações oficiais:
-- [Oficial ruby doc](https://docs.ruby-lang.org/en/)
-- [Ruby references](https://rubyreferences.github.io/rubyref/)
-- [Ruby api](https://rubyapi.org/)
-- [Programming Ruby](http://docs.ruby-doc.com/docs/ProgrammingRuby/)
-
-- [Eustáquio Rangel - livros de Ruby, Rails e GIT](http://eustaquiorangel.com/livros)
-- [Leanpub](https://leanpub.com/conhecendo-ruby)
-- [Livro - Ruby® Notes for Professionals](https://books.goalkicker.com/RubyBook/)
-
-**Comunidades Ruby**
-- [Ruby Brasil (Ajudamos muito) - Telegram](https://t.me/rubybrasil)
-- [Ruby Brasil - Facebook](https://www.facebook.com/groups/735446619838031/?multi_permalinks=4243373185712006)
-- [Grupo ada.rb](https://t.me/ruby_arch_design_br)
-
-**Instalar e Gerenciar versões**
-- [RVM](https://rvm.io/rvm/install)
-- [RBenv](https://github.com/rbenv/rbenv)
-- [ASDF - Manager multiple language](https://asdf-vm.com/#/) (*é bem completo*)
-- [Ruby Installer For Windows](https://rubyinstaller.org/)
-
-**Vídeos**
-- [Curso -Linguagem Ruby - Danilo Aparecido](https://www.torneseumprogramador.com.br/aulas/ruby)
-- [Curso - Ruby Puro - OneBitCode](https://youtube.com/playlist?list=PLdDT8if5attEOcQGPHLNIfnSFiJHhGDOZ&si=ijojIzHlTqO-yH0e)
-- [Curso - Ruby Para Iniciantes - Noob Code](https://www.youtube.com/watch?v=bLDH3NypOVo&list=PLnV7i1DUV_zOit4a_tEDf1_PcRd25dL7e)
-
-**Frameworks**
-- Rails - o mais utilizado (mais conhecido por Ruby on Rails, RoR).
-- Sinatra - para aplicações simples.
-- Hanami (ex Lotus)
-- Hobbit - minimalista.
-
-## Rails - Framework
-**Documentação**
-- [Ruby on Rails guides](https://guides.rubyonrails.org/)
-
-Ajudinha para iniciantes (doc oficial):
-- [Active Record Basics - Aqui ele mostra o básico](https://guides.rubyonrails.org/active_record_basics.html)
-- [Active Record Querying - Pesquisas no banco de dados](https://guides.rubyonrails.org/active_record_querying.html)
-- [Routes - Como criar as rotas "url"](https://guides.rubyonrails.org/routing.html)
-- [Controller - Envia dados ao front, views](https://guides.rubyonrails.org/action_controller_overview.html)
-- [Views: Layouts and Rendering - Customizar as páginas](https://guides.rubyonrails.org/layouts_and_rendering.html)
-- [Minitest - Teste padrão do rails](https://guides.rubyonrails.org/testing.html)
-- [Webpacker - Pacotes para javascript, css dentre outros](https://guides.rubyonrails.org/webpacker.html)
-- [Action Mailer Basics - Responsável por configurar os envios de emails](https://guides.rubyonrails.org/action_mailer_basics.html)
-- [Active Job Basics - Cria, Enfileira e Executa serviços em background](https://guides.rubyonrails.org/active_job_basics.html)
-- [i18n - Translate](https://guides.rubyonrails.org/i18n.html)
-
-**Vídeos**
-- [Curso de Ruby on Rails](https://www.youtube.com/watch?v=ZHPondVB9RQ&list=PLe3LRfCs4go-mkvHRMSXEOG-HDbzesyaP)
-- [Curso Ruby on Rails 6 MVC - Paulo Melo](https://youtube.com/playlist?list=PLqsayW8DhUmv49CBT7AvetMplBViAcwuk)
-- [How to use Hotwire in Rails](https://youtu.be/Qp6sxgjA-xY)
-- [Ruby on Rails 6 for Beginners - GoRails](https://youtube.com/playlist?list=PLm8ctt9NhMNV75T9WYIrA6m9I_uw7vS56)
-- [Hotwire for Rails - GoRails](https://youtube.com/playlist?list=PLm8ctt9NhMNWy8fC-7g9OC1IJPkYQ_pI7)
-
-*Crie CRUD's para praticar, melhorando sempre. Evolua esse app de CRUD com login, permissões etc.*
-
----
-
-## OS e Conhecimento geral
-**Leitura**
-- Wikipédia história: [Windows](https://pt.wikipedia.org/wiki/Microsoft_Windows) - [Linux](https://pt.wikipedia.org/wiki/Linux) - [MacOS](https://pt.wikipedia.org/wiki/MacOS)
-
-**Dicas**
-- Se optar a usar o Linux como sua máquina: [O Guia DEFINITIVO de UBUNTU para Devs Iniciantes - Fábio Akita](https://youtu.be/epiyExCyb2s)
-
-**Back-End para Iniciantes | Fábio Akita**
-1. Iniciando o assunto [Parte 1](https://youtu.be/Qjk-cSW-jk4)
-2. Iniciando o assunto [Parte 2](https://youtu.be/N6vgZr1k03g)
-3. Concorrência e Paralelismo [Parte 1](https://youtu.be/cx1ULv4wYxM)
-4. Concorrência e Paralelismo [Parte 2](https://youtu.be/gYJSWs-gp1g)
-5. Gerenciamento de Memória  [Parte 1](https://youtu.be/9AK_1gqEfkQ)
-6. Gerenciamento de Memória  [Parte 2](https://youtu.be/DGU1awKrNiA)
-
-**Comandos do Terminal**
-
-**Dicas**
-- Instalar/Atualizar, Listar arquivos, Mudar de diretório, Criar, Remover, Copiar, Mover, Renomear,Visualizar histórico de comandos, Manual.
-
-**Leitura**
-- [Certificação LPIC Essencial - Veja os comandos sugeridos](https://lpibrasil.com.br/linux-essentials/)
-
-**Download para arquivos de leitura**
-- [Guia Foca Linux](https://www.guiafoca.org/) *Arquivos baixados e testados*
-
-**Vídeos**
-- [Comandos importantes - Parte 1](https://www.youtube.com/watch?v=uZeMQz89pfw)
-- [Comandos importantes - Parte 2](https://www.youtube.com/watch?v=1HapBf0cnmU)
-
----
-
-## Controle de Versão
-**Documentação**
-- [Documentação oficial](https://git-scm.com/docs)
-- [Documentação resumida](https://rogerdudler.github.io/git-guide/index.pt_BR.html)
-
-**Dicas**
-- [Noções básicas](https://git-scm.com/book/pt-br/v1/Primeiros-passos-No%C3%A7%C3%B5es-B%C3%A1sicas-de-Git)
-
-**Vídeos**
-- [Entendendo sobre o Git - Fábio Akita](https://youtu.be/6Czd1Yetaac)
-- [Usando Git - Fábio Akita](https://youtu.be/6OokP-NE49k)
-
----
-
-## Banco de dados
-**SQL** *Os mais utilizados com Ruby são:*
-- [PostgreSQL - Curso básico](https://www.youtube.com/watch?v=Wmg_JfwkODU&list=PLDqAb8tE7SQZzMWvPG4PYevQAW1cDsbD0)
-- [MySQL - Curso básico](https://www.youtube.com/watch?v=T3t-wziJN6I&list=PLucm8g_ezqNrWAQH2B_0AnrFY5dJcgOLR)
-- [MS SQL SERVER - curso básico](https://www.youtube.com/watch?v=1YQIRdWkMvs&list=PLucm8g_ezqNqI5cW3alteV5olcMCcHYRK)
-
-**NoSQL**
-- Introdução ao [NoSQL](https://youtu.be/1B64oqE8PLs)
-- Devo usar NOSQL? [O outro lado](https://youtu.be/EdOkYEE1J_Y)
-- Introdução ao MongoDB [Lado positivo](https://youtu.be/4dTI1mVLX3I)
-- Curso [MongoDB (básico)](https://youtube.com/playlist?list=PL4OAe-tL47sZeAX1LXxSZxXtqj1fYGkF1)
-
----
-
-## API (Interface de programação de aplicações)
-Aprenda o padrão REST e como fazer uma API's RESTful.
-- [wikipédia](https://pt.wikipedia.org/wiki/Interface_de_programa%C3%A7%C3%A3o_de_aplica%C3%A7%C3%B5es)
-- [Vídeo sobre API](https://youtu.be/vGuqKIRWosk)
-- [Curso Ruby on Rails 6 API - Paulo Melo](https://youtube.com/playlist?list=PLqsayW8DhUmuvgOX08aXYk6Y-HGrdYg20)
-- [Ruby on Rails API with Vue.js - Rails 5](https://web-crunch.com/posts/ruby-on-rails-api-vue-js)
-
----
-
-## Caching
-
----
-
-## Segurança Web
-**Dicas**
-- [Entendendo Supremacia Quântica](https://youtu.be/uaKWBl49mUI)
-- [Entendendo Conceitos Básicos de CRIPTOGRAFIA | Parte 1/2](https://youtu.be/CcU5Kc_FN_4)
-- [Entendendo Conceitos Básicos de CRIPTOGRAFIA | Parte 2/2](https://youtu.be/HCHqtpipwu4)
-
----
-
-## Aprenda sobre testes
-TDD (Test Driven Development), que pode ser traduzido como: desenvolvimento orientado a testes.
-
-*Garanta que seus projetos serão bem construídos.*
-- [Introdução a testes automatizados (TDD) com Ruby | Rodrigo Serradura](https://serradura.github.io/pt-BR/blog/introducao-a-testes-automatizados-com-ruby/)
-- [Minitest VS Rspec - Introdução | Rodrigo Serradura](https://serradura.github.io/pt-BR/blog/minitest-vs-rspec/)
-- [Minicurso de Testes (RSpec) - OneBitCode](https://youtube.com/playlist?list=PLdDT8if5attGc3fgFsFe5cvV9MwlVFNLW&si=l4uauzJFYyaa7-J5)
-
-_Busque por mais conhecimento e pratique muito._
-
----
-
-## Message Brokers.
-Aprenda sobre as quebras de mensagens, padronizando o 'porque' e escolha uma.
-Escolha uma:
-- [RabbitMQ](https://www.rabbitmq.com/)
-  - [Bunny, a Ruby RabbitMQ Client](https://github.com/ruby-amqp/bunny)
-- [Kafka](https://kafka.apache.org/)
-  - [Ruby-Kafka](https://github.com/zendesk/ruby-kafka)
-
----
-
-## Search Engine
-À medida que o aplicativo cresce, consultas simples em seu banco de dados não vão interrompê-lo e você terá que recorrer a um mecanismo de busca.
-Escolha uma:
-- ElasticSearch
-- Solr
-- Sphinx
-
----
-
-## Aprenda como usar o Docker
-Corre que é coisa demais!
-- [Curso de Docker](https://www.youtube.com/watch?v=0xxHiOSJVe8&list=PLf-O3X2-mxDkiUH0r_BadgtELJ_qyrFJ_)
-- [Documentação](https://docs.docker.com/)
-
----
-
-## Servidores Web
-- [Wikipédia](https://pt.wikipedia.org/wiki/Servidor_web)
-
----
-
-## Apenda como usar Web Sockets
-
----
-
-## GraphQL
-- [Vídeo sobre GraphQL](https://www.youtube.com/watch?v=xbLpIhCsIdg&list=PLVc5bWuiFQ8GgKm5m0cZE6E02amJho94o&index=19])
-
-*Agora é com o tempo e as novidades que vier, tenha uma boa sorte e não desista!*
-
----
-
-Referência:
-* [Fábio Akita - Canal Youtube](https://www.youtube.com/channel/UCib793mnUOhWymCh2VJKplQ)
-* [Eustaquio Rangel de Oliveira Jr.](https://www.linkedin.com/in/eustaquio-rangel/?originalSubdomain=br)
-* [Wikipédia - A enciclopédia livre](https://www.wikipedia.org/)
-* [Danilo Aparecido - torneseumprogramador](https://www.torneseumprogramador.com.br/)
-* [Jackson Pires - Canal Youtube](https://www.linkedin.com/in/jackson-pires/?originalSubdomain=br)
-* [Gabriel Fróes e Vanessa Weber - Código FonteTV](https://www.youtube.com/channel/UCFuIUoyHB12qpYa8Jpxoxow)
-* [Rodrigo Serradura](https://serradura.github.io/pt-BR/)
-* [Rafael Gomes](https://www.linkedin.com/in/rbgomes/)
-* [Diego Araujo - Noob Code](https://www.linkedin.com/in/diego-araujo1985/)
-* [Paulo Eduardo Melo](https://www.youtube.com/channel/UCr9w-w_dwEK1pXp1Rec1K6g)
-* [GoRails](https://www.youtube.com/c/GorailsTV)
+Este roadmap reúne uma trilha sugerida, não uma lista de exigências para conseguir uma vaga. Aprender, construir, revisar e compartilhar fazem parte do mesmo processo.
